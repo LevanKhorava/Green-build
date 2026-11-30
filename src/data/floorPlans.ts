@@ -33,8 +33,17 @@ export interface FloorPlan {
   image: string;
   width: number;
   height: number;
+  /** Degrees (clockwise) to turn the sheet so the building reads level; the architect drew it tilted. */
+  rotation: number;
   units: PlanUnit[];
 }
+
+// Measured from the traced outlines: the left block is drawn ~9.5° off level, the right
+// block ~18°. Sheets with only the left block level it exactly; sheets with both split the
+// difference.
+const LEFT_BLOCK_TILT = 9.5;
+const BOTH_BLOCKS_TILT = 13;
+const rotationFor = (storey: number) => (storey >= 9 ? LEFT_BLOCK_TILT : BOTH_BLOCKS_TILT);
 
 const sheets: Partial<Record<number, string>> = {
   1: sheet1,
@@ -88,6 +97,7 @@ export function getFloorPlan(floor: Floor): FloorPlan | undefined {
     image,
     width: SHEET_WIDTH,
     height: SHEET_HEIGHT,
+    rotation: rotationFor(storey),
     units: regions.map((region) => ({
       ...region,
       apartment: apartments.find((apartment) => apartment.id === region.number),

@@ -119,23 +119,29 @@ const FloorPlanInteractive = ({
       className={`relative w-full select-none overflow-hidden bg-white ${className}`}
       style={{ aspectRatio: `${plan.width} / ${plan.height}` }}
     >
-      <img
-        src={plan.image}
-        alt={`სართული ${plan.storey} — გეგმა`}
-        className="absolute inset-0 w-full h-full"
-        draggable={false}
-        decoding="async"
-      />
-
-      {/* Same box and same coordinate space as the sheet, so outlines follow it at any size. */}
-      <svg
-        viewBox={`0 0 ${plan.width} ${plan.height}`}
-        preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full touch-manipulation [-webkit-tap-highlight-color:transparent]"
+      {/* Sheet and outlines turn together, so the outlines stay on their flats. */}
+      <div
+        className="absolute inset-0"
+        style={{ transform: `rotate(${plan.rotation}deg)` }}
       >
-        {sold.map(renderUnit)}
-        {available.map(renderUnit)}
-      </svg>
+        <img
+          src={plan.image}
+          alt={`სართული ${plan.storey} — გეგმა`}
+          className="absolute inset-0 w-full h-full"
+          draggable={false}
+          decoding="async"
+        />
+
+        {/* Same box and same coordinate space as the sheet, so outlines follow it at any size. */}
+        <svg
+          viewBox={`0 0 ${plan.width} ${plan.height}`}
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full touch-manipulation [-webkit-tap-highlight-color:transparent]"
+        >
+          {sold.map(renderUnit)}
+          {available.map(renderUnit)}
+        </svg>
+      </div>
 
       {hoveredUnit &&
         createPortal(
