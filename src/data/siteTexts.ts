@@ -31,7 +31,7 @@ export const defaultTexts: Record<string, string> = {
   "footer.address.value": "თბილისი, საქართველო",
   "footer.copyright": "Green Build. All rights reserved.",
   "footer.facebook.url":
-    "https://www.facebook.com/share/1EEkNkhmok/?mibextid=wwXIfr",
+    "https://www.facebook.com/greenbuild.ge/?rdid=XUU45PEXhS4gfs6C",
 
   // ─── Home · hero ──────────────────────────────────────────────────────────
   "home.hero.title": "GreenBuild",
