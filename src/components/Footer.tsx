@@ -109,10 +109,7 @@ const Footer = () => {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-[#e6f4ec]/60">
-            &copy; {new Date().getFullYear()} {t("footer.copyright")}
-          </p>
+        <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center sm:justify-start gap-4">
           <div className="flex items-center gap-3">
             <a
               href={t("footer.facebook.url")}
@@ -130,6 +127,9 @@ const Footer = () => {
               </svg>
             </a>
           </div>
+          <p className="text-sm text-[#e6f4ec]/60">
+            &copy; {new Date().getFullYear()} {t("footer.copyright")}
+          </p>
         </div>
       </div>
     </footer>
